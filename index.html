@@ -35,12 +35,8 @@
 
   <style>
     /* Safe-area padding for notched iPhones in standalone mode */
-    .safe-top {
-      padding-top: env(safe-area-inset-top, 0px);
-    }
-    .safe-bottom {
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
-    }
+    .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+    .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px)); }
 
     /* Hide number input arrows for cleaner mobile tapping */
     input[type=number]::-webkit-inner-spin-button,
@@ -48,9 +44,7 @@
       -webkit-appearance: none;
       margin: 0;
     }
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
+    input[type=number] { -moz-appearance: textfield; }
 
     /* Hide horizontal scrollbar on tab strip */
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -61,9 +55,7 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
       50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
     }
-    .level-up-glow {
-      animation: softPulse 2.4s infinite;
-    }
+    .level-up-glow { animation: softPulse 2.4s infinite; }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-36">
@@ -79,7 +71,7 @@
         </div>
         <div class="truncate">
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">Basement Strength</h1>
-          <p class="text-[11px] sm:text-xs text-slate-400 truncate">4-Day Upper/Lower &bull; Age 45 / 145 lb</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 truncate">4-Day Upper/Lower &bull; Smart Auto-Progression</p>
         </div>
       </div>
 
@@ -144,7 +136,7 @@
       <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-900/60 border border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div>
           <h3 class="text-sm font-semibold text-white">Done with this session?</h3>
-          <p class="text-xs text-slate-400 mt-0.5">Logs completed sets to History &amp; updates your Bench and Pull-Up charts.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Logs sets, calculates your next starting weights automatically, and queues next week.</p>
         </div>
         <button id="finish-workout-btn" type="button" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -250,7 +242,7 @@
           <div>
             <h3 class="text-sm font-bold text-white">Cloud Backup (iCloud Drive / Google Drive)</h3>
             <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
-              Your progress saves automatically on this device. Export a JSON backup anytime to store in iCloud Drive or Google Drive via the iOS Files app.
+              Your progress and auto-progression targets save automatically on this device. Export a JSON backup anytime to store in iCloud Drive or Google Drive via the iOS Files app.
             </p>
           </div>
         </div>
@@ -279,7 +271,6 @@
   <!-- Fixed Bottom Rest Timer Bar -->
   <div id="rest-timer-bar" class="fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 shadow-2xl">
     <div class="max-w-3xl mx-auto px-3 pt-2.5 safe-bottom space-y-2">
-      <!-- Progress bar strip -->
       <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
         <div id="timer-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
       </div>
@@ -290,7 +281,6 @@
             <span id="timer-display" class="text-xl font-extrabold font-mono tracking-tight text-white">01:30</span>
             <span id="timer-exercise-name" class="text-xs text-slate-400 truncate max-w-[140px] sm:max-w-[240px]">Rest Timer</span>
           </div>
-          <!-- Preset buttons -->
           <div class="flex items-center gap-1.5 mt-1">
             <button type="button" data-preset="60" class="timer-preset-btn px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 transition">60s</button>
             <button type="button" data-preset="90" class="timer-preset-btn px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 transition">90s</button>
@@ -299,7 +289,6 @@
           </div>
         </div>
 
-        <!-- Controls -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="timer-add-btn" type="button" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">+15s</button>
           <button id="timer-pause-btn" type="button" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 transition min-w-[68px]">Start</button>
@@ -331,10 +320,37 @@
     </div>
   </div>
 
+  <!-- Post-Workout Auto-Progression Summary Modal -->
+  <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm px-4">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">Session Saved</span>
+          <h3 id="summary-modal-title" class="text-lg font-bold text-white mt-1.5">Next Session Plan</h3>
+          <p id="summary-modal-subtitle" class="text-xs text-slate-400 mt-0.5">Auto-progression updates applied for next week:</p>
+        </div>
+        <button id="summary-close-x" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="summary-modal-list" class="mt-4 space-y-2 overflow-y-auto pr-1 flex-1"></div>
+
+      <div class="mt-5 flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+        <button id="summary-done-btn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">
+          View History &amp; Progress
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // =====================================================================
       // 1. PROGRAM DATA — Exact 4-Day Upper/Lower Setup & Starter Weights
+      //    type: 'db' | 'bw' | 'band' (drives Smart Auto-Progression rules)
       // =====================================================================
       const PROGRAM_DAYS = [
         {
@@ -345,14 +361,14 @@
           subtitle: 'Flat Bench, Pull-Ups & Arm/Shoulder Pump',
           estTime: '~50–55 min',
           exercises: [
-            { id: 'd1_flat_bench', name: 'DB Flat Bench Press', sets: 3, repLabel: '5–8', minReps: 5, maxReps: 8, defaultWeight: 30, defaultReps: 8, unitLabel: 'lb/hand', isDumbbell: true, restSec: 150, restLabel: '2.5 min', notes: 'Push toward 35 lb DBs once you hit 3×8 cleanly.' },
-            { id: 'd1_pullups', name: 'Overhand Pull-Ups', sets: 3, repLabel: '6–10', minReps: 6, maxReps: 10, defaultWeight: 0, defaultReps: 9, unitLabel: 'BW (lb)', isDumbbell: false, restSec: 120, restLabel: '2 min', notes: 'Enter 0 for bodyweight; full dead hang, controlled descent.' },
-            { id: 'd1_incline_press', name: 'Incline DB Press (30°)', sets: 3, repLabel: '8–10', minReps: 8, maxReps: 10, defaultWeight: 25, defaultReps: 8, unitLabel: 'lb/hand', isDumbbell: true, restSec: 90, restLabel: '90s', notes: 'One or two notches up from flat; ~15–20% lighter than flat.' },
-            { id: 'd1_sa_row', name: 'Single-Arm DB Row', sets: 3, repLabel: '8–10/side', minReps: 8, maxReps: 10, defaultWeight: 30, defaultReps: 9, unitLabel: 'lb/hand', isDumbbell: false, restSec: 90, restLabel: '90s', notes: 'Hand on bench, pull elbow toward hip to engage lats.' },
-            { id: 'd1_face_pulls', name: 'Band Face Pulls', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 10, defaultReps: 12, unitLabel: 'Band lv', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'High post anchor; great for rotator cuff health.' },
-            { id: 'd1_incline_curls', name: 'DB Incline Curls', sets: 3, repLabel: '10–12', minReps: 10, maxReps: 12, defaultWeight: 15, defaultReps: 10, unitLabel: 'lb/hand', isDumbbell: true, restSec: 60, restLabel: '60s', notes: 'Deep bicep stretch on incline bench; keep elbows back.' },
-            { id: 'd1_lateral_raises', name: 'DB Lateral Raises', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 10, defaultReps: 12, unitLabel: 'lb/hand', isDumbbell: true, restSec: 60, restLabel: '60s', notes: 'Lead with elbows; stop at shoulder height.' },
-            { id: 'd1_pushdowns', name: 'Band Tricep Pushdowns', sets: 3, repLabel: '10–15', minReps: 10, maxReps: 15, defaultWeight: 15, defaultReps: 12, unitLabel: 'Band lv', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'High post anchor (2–3 sets); keep elbows pinned.' }
+            { id: 'd1_flat_bench', name: 'Dumbbell Flat Bench Press', sets: 3, repLabel: '5–8', minReps: 5, maxReps: 8, defaultWeight: 30, defaultReps: 8, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 150, restLabel: '2.5 min', notes: 'Push toward 35 lb DBs once you hit 3×8 cleanly.' },
+            { id: 'd1_pullups', name: 'Overhand Pull-Ups', sets: 3, repLabel: '6–10', minReps: 6, maxReps: 10, defaultWeight: 0, defaultReps: 9, unitLabel: 'BW (lb)', type: 'bw', isDumbbell: false, restSec: 120, restLabel: '2 min', notes: 'Enter 0 for bodyweight; full dead hang, controlled descent.' },
+            { id: 'd1_incline_press', name: 'Incline DB Press (30°)', sets: 3, repLabel: '8–10', minReps: 8, maxReps: 10, defaultWeight: 25, defaultReps: 8, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 90, restLabel: '90s', notes: 'One or two notches up from flat; ~15–20% lighter than flat.' },
+            { id: 'd1_sa_row', name: 'Single-Arm DB Row', sets: 3, repLabel: '8–10/side', minReps: 8, maxReps: 10, defaultWeight: 30, defaultReps: 9, unitLabel: 'lb/hand', type: 'db', isDumbbell: false, restSec: 90, restLabel: '90s', notes: 'Hand on bench, pull elbow toward hip to engage lats.' },
+            { id: 'd1_face_pulls', name: 'Band Face Pulls', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 10, defaultReps: 12, unitLabel: 'Band lv', type: 'band', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'High post anchor; great for rotator cuff health.' },
+            { id: 'd1_incline_curls', name: 'DB Incline Curls', sets: 3, repLabel: '10–12', minReps: 10, maxReps: 12, defaultWeight: 15, defaultReps: 10, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 60, restLabel: '60s', notes: 'Deep bicep stretch on incline bench; keep elbows back.' },
+            { id: 'd1_lateral_raises', name: 'DB Lateral Raises', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 10, defaultReps: 12, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 60, restLabel: '60s', notes: 'Lead with elbows; stop at shoulder height.' },
+            { id: 'd1_pushdowns', name: 'Band Tricep Pushdowns', sets: 3, repLabel: '10–15', minReps: 10, maxReps: 15, defaultWeight: 15, defaultReps: 12, unitLabel: 'Band lv', type: 'band', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'High post anchor (2–3 sets); keep elbows pinned.' }
           ]
         },
         {
@@ -363,11 +379,11 @@
           subtitle: 'Quad, Glute & Band Core',
           estTime: '~40–45 min',
           exercises: [
-            { id: 'd2_goblet', name: 'DB Goblet Squat', sets: 3, repLabel: '8–10', minReps: 8, maxReps: 10, defaultWeight: 35, defaultReps: 8, unitLabel: 'lb total', isDumbbell: false, restSec: 120, restLabel: '2 min', notes: 'Chest tall, smooth 2-second descent.' },
-            { id: 'd2_split_squat', name: 'Bulgarian Split Squat', sets: 3, repLabel: '8–10/leg', minReps: 8, maxReps: 10, defaultWeight: 20, defaultReps: 8, unitLabel: 'lb/hand', isDumbbell: true, restSec: 90, restLabel: '90s', notes: 'Back foot on bench; start light to lock in balance.' },
-            { id: 'd2_rdl', name: 'DB Romanian Deadlift (RDL)', sets: 3, repLabel: '8–10', minReps: 8, maxReps: 10, defaultWeight: 35, defaultReps: 8, unitLabel: 'lb/hand', isDumbbell: true, restSec: 90, restLabel: '90s', notes: 'Slight knee bend, push hips back for hamstring stretch.' },
-            { id: 'd2_leg_ext', name: 'Band Leg Extensions', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 15, defaultReps: 12, unitLabel: 'Band lv', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Low post anchor behind you for quad isolation.' },
-            { id: 'd2_crunches', name: 'Kneeling Band Cable Crunches', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 20, defaultReps: 12, unitLabel: 'Band lv', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'High post anchor; crunch elbows toward thighs.' }
+            { id: 'd2_goblet', name: 'DB Goblet Squat', sets: 3, repLabel: '8–10', minReps: 8, maxReps: 10, defaultWeight: 35, defaultReps: 8, unitLabel: 'lb total', type: 'db', isDumbbell: false, restSec: 120, restLabel: '2 min', notes: 'Chest tall, smooth 2-second descent.' },
+            { id: 'd2_split_squat', name: 'Bulgarian Split Squat', sets: 3, repLabel: '8–10/leg', minReps: 8, maxReps: 10, defaultWeight: 15, defaultReps: 8, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 90, restLabel: '90s', notes: 'Back foot on bench; start light to lock in balance.' },
+            { id: 'd2_rdl', name: 'DB Romanian Deadlift', sets: 3, repLabel: '8–10', minReps: 8, maxReps: 10, defaultWeight: 30, defaultReps: 8, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 90, restLabel: '90s', notes: 'Slight knee bend, push hips back for hamstring stretch.' },
+            { id: 'd2_leg_ext', name: 'Band Leg Extensions', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 15, defaultReps: 12, unitLabel: 'Band lv', type: 'band', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Low post anchor behind you for quad isolation.' },
+            { id: 'd2_crunches', name: 'Kneeling Band Cable Crunches', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 20, defaultReps: 12, unitLabel: 'Band lv', type: 'band', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'High post anchor; crunch elbows toward thighs.' }
           ]
         },
         {
@@ -378,14 +394,14 @@
           subtitle: 'Incline, Overhead Shoulders & Arms',
           estTime: '~50–55 min',
           exercises: [
-            { id: 'd4_incline_press', name: 'Incline DB Press (30°)', sets: 3, repLabel: '6–8', minReps: 6, maxReps: 8, defaultWeight: 25, defaultReps: 8, unitLabel: 'lb/hand', isDumbbell: true, restSec: 120, restLabel: '2 min', notes: 'Fresh today — work up to 30 lb DBs here.' },
-            { id: 'd4_chinups', name: 'Neutral-Grip / Chin-Ups', sets: 3, repLabel: '6–10', minReps: 6, maxReps: 10, defaultWeight: 0, defaultReps: 8, unitLabel: 'BW (lb)', isDumbbell: false, restSec: 120, restLabel: '2 min', notes: 'Easier on elbows and recruits extra biceps.' },
-            { id: 'd4_ohp', name: 'Seated DB Overhead Shoulder Press', sets: 3, repLabel: '8–10', minReps: 8, maxReps: 10, defaultWeight: 20, defaultReps: 8, unitLabel: 'lb/hand', isDumbbell: true, restSec: 90, restLabel: '90s', notes: 'Bench upright; press smoothly overhead.' },
-            { id: 'd4_band_row', name: 'Seated Band Rows', sets: 3, repLabel: '10–12', minReps: 10, maxReps: 12, defaultWeight: 20, defaultReps: 10, unitLabel: 'Band lv', isDumbbell: false, restSec: 90, restLabel: '90s', notes: 'Low/mid post anchor; pause 1s with blades pinched.' },
-            { id: 'd4_flyes', name: 'Band Chest Flyes', sets: 3, repLabel: '10–12', minReps: 10, maxReps: 12, defaultWeight: 15, defaultReps: 10, unitLabel: 'Band lv', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Mid post anchor; squeeze palms together in front.' },
-            { id: 'd4_rear_delt', name: 'Band Rear-Delt Flyes', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 10, defaultReps: 12, unitLabel: 'Band lv', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Chest-height anchor; arms slightly bent, pull wide.' },
-            { id: 'd4_hammer', name: 'DB Hammer Curls', sets: 3, repLabel: '10–12', minReps: 10, maxReps: 12, defaultWeight: 20, defaultReps: 10, unitLabel: 'lb/hand', isDumbbell: true, restSec: 60, restLabel: '60s', notes: 'Neutral grip to build arms and forearm strength.' },
-            { id: 'd4_oh_tri', name: 'Overhead Band Tricep Extensions', sets: 3, repLabel: '10–12', minReps: 10, maxReps: 12, defaultWeight: 15, defaultReps: 10, unitLabel: 'Band lv', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Low/mid anchor behind you for long-head stretch.' }
+            { id: 'd4_incline_press', name: 'Incline DB Press (30°)', sets: 3, repLabel: '6–8', minReps: 6, maxReps: 8, defaultWeight: 25, defaultReps: 8, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 120, restLabel: '2 min', notes: 'Fresh today — work up to 30 lb DBs here.' },
+            { id: 'd4_chinups', name: 'Neutral-Grip / Chin-Ups', sets: 3, repLabel: '6–10', minReps: 6, maxReps: 10, defaultWeight: 0, defaultReps: 8, unitLabel: 'BW (lb)', type: 'bw', isDumbbell: false, restSec: 120, restLabel: '2 min', notes: 'Easier on elbows and recruits extra biceps.' },
+            { id: 'd4_ohp', name: 'Seated DB Overhead Shoulder Press', sets: 3, repLabel: '8–10', minReps: 8, maxReps: 10, defaultWeight: 20, defaultReps: 8, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 90, restLabel: '90s', notes: 'Bench upright; press smoothly overhead.' },
+            { id: 'd4_band_row', name: 'Seated Band Rows', sets: 3, repLabel: '10–12', minReps: 10, maxReps: 12, defaultWeight: 20, defaultReps: 10, unitLabel: 'Band lv', type: 'band', isDumbbell: false, restSec: 90, restLabel: '90s', notes: 'Low/mid post anchor; pause 1s with blades pinched.' },
+            { id: 'd4_flyes', name: 'Band Chest Flyes', sets: 3, repLabel: '10–12', minReps: 10, maxReps: 12, defaultWeight: 15, defaultReps: 10, unitLabel: 'Band lv', type: 'band', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Mid post anchor; squeeze palms together in front.' },
+            { id: 'd4_rear_delt', name: 'Band Rear-Delt Flyes', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 10, defaultReps: 12, unitLabel: 'Band lv', type: 'band', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Chest-height anchor; arms slightly bent, pull wide.' },
+            { id: 'd4_hammer', name: 'DB Hammer Curls', sets: 3, repLabel: '10–12', minReps: 10, maxReps: 12, defaultWeight: 20, defaultReps: 10, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 60, restLabel: '60s', notes: 'Neutral grip to build arms and forearm strength.' },
+            { id: 'd4_oh_tri', name: 'Overhead Band Tricep Extensions', sets: 3, repLabel: '10–12', minReps: 10, maxReps: 12, defaultWeight: 15, defaultReps: 10, unitLabel: 'Band lv', type: 'band', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Low/mid anchor behind you for long-head stretch.' }
           ]
         },
         {
@@ -396,11 +412,11 @@
           subtitle: 'Hinge, Glute & Anti-Rotation Core',
           estTime: '~35–45 min',
           exercises: [
-            { id: 'd5_rdl', name: 'DB Romanian Deadlift (RDL)', sets: 3, repLabel: '6–8', minReps: 6, maxReps: 8, defaultWeight: 40, defaultReps: 6, unitLabel: 'lb/hand', isDumbbell: true, restSec: 120, restLabel: '2 min', notes: 'Heaviest lower-body hinge of the week.' },
-            { id: 'd5_lunges', name: 'DB Reverse Lunges', sets: 3, repLabel: '8–10/leg', minReps: 8, maxReps: 10, defaultWeight: 20, defaultReps: 8, unitLabel: 'lb/hand', isDumbbell: true, restSec: 90, restLabel: '90s', notes: 'Step back gently — easier on the knees.' },
-            { id: 'd5_glute_bridge', name: 'Single-Leg DB Glute Bridge', sets: 3, repLabel: '10–12/leg', minReps: 10, maxReps: 12, defaultWeight: 20, defaultReps: 10, unitLabel: 'lb total', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Shoulders on bench; squeeze glutes at the top.' },
-            { id: 'd5_leg_curl', name: 'Seated Band Leg Curls', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 15, defaultReps: 12, unitLabel: 'Band lv', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Low post anchor looped around heels/ankles.' },
-            { id: 'd5_pallof', name: 'Band Pallof Press', sets: 3, repLabel: '10–12/side', minReps: 10, maxReps: 12, defaultWeight: 15, defaultReps: 10, unitLabel: 'Band lv', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Chest-height anchor; stand sideways and resist rotation.' }
+            { id: 'd5_rdl', name: 'DB Romanian Deadlift', sets: 3, repLabel: '6–8', minReps: 6, maxReps: 8, defaultWeight: 35, defaultReps: 6, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 120, restLabel: '2 min', notes: 'Heaviest lower-body hinge of the week.' },
+            { id: 'd5_lunges', name: 'DB Reverse Lunges', sets: 3, repLabel: '8–10/leg', minReps: 8, maxReps: 10, defaultWeight: 20, defaultReps: 8, unitLabel: 'lb/hand', type: 'db', isDumbbell: true, restSec: 90, restLabel: '90s', notes: 'Step back gently — easier on the knees.' },
+            { id: 'd5_glute_bridge', name: 'Single-Leg DB Glute Bridge', sets: 3, repLabel: '10–12/leg', minReps: 10, maxReps: 12, defaultWeight: 20, defaultReps: 10, unitLabel: 'lb total', type: 'db', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Shoulders on bench; squeeze glutes at the top.' },
+            { id: 'd5_leg_curl', name: 'Seated Band Leg Curls', sets: 3, repLabel: '12–15', minReps: 12, maxReps: 15, defaultWeight: 15, defaultReps: 12, unitLabel: 'Band lv', type: 'band', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Low post anchor looped around heels/ankles.' },
+            { id: 'd5_pallof', name: 'Band Pallof Press', sets: 3, repLabel: '10–12/side', minReps: 10, maxReps: 12, defaultWeight: 15, defaultReps: 10, unitLabel: 'Band lv', type: 'band', isDumbbell: false, restSec: 60, restLabel: '60s', notes: 'Chest-height anchor; stand sideways and resist rotation.' }
           ]
         }
       ];
@@ -408,8 +424,9 @@
       // =====================================================================
       // 2. STATE & SAFE localStorage HELPERS
       // =====================================================================
-      const STORAGE_WORKOUT_KEY = 'basement_strength_workout_v2';
-      const STORAGE_HISTORY_KEY = 'basement_strength_history_v2';
+      const STORAGE_WORKOUT_KEY = 'basement_strength_workout_v3';
+      const STORAGE_HISTORY_KEY = 'basement_strength_history_v3';
+      const STORAGE_BADGES_KEY  = 'basement_strength_badges_v3';
 
       let activeTab = 'day1';
       let soundEnabled = true;
@@ -456,6 +473,8 @@
 
       let workoutState = createDefaultWorkoutState();
       let sessionHistory = DEFAULT_HISTORY.slice();
+      // progressionBadges[ex.id] = { status: 'up'|'down'|'hold', text: string }
+      let progressionBadges = {};
 
       function safeLoad() {
         try {
@@ -483,12 +502,15 @@
           const rawH = window.localStorage.getItem(STORAGE_HISTORY_KEY);
           if (rawH) {
             const parsedH = JSON.parse(rawH);
-            if (Array.isArray(parsedH)) {
-              sessionHistory = parsedH;
-            }
+            if (Array.isArray(parsedH)) sessionHistory = parsedH;
+          }
+          const rawB = window.localStorage.getItem(STORAGE_BADGES_KEY);
+          if (rawB) {
+            const parsedB = JSON.parse(rawB);
+            if (parsedB && typeof parsedB === 'object') progressionBadges = parsedB;
           }
         } catch (err) {
-          // Graceful fallback if localStorage is blocked in a restricted iframe
+          // Graceful fallback if localStorage is blocked
         }
       }
 
@@ -496,6 +518,7 @@
         try {
           window.localStorage.setItem(STORAGE_WORKOUT_KEY, JSON.stringify(workoutState));
           window.localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(sessionHistory));
+          window.localStorage.setItem(STORAGE_BADGES_KEY, JSON.stringify(progressionBadges));
         } catch (err) {
           // Ignore storage errors in restricted environments
         }
@@ -504,14 +527,13 @@
       safeLoad();
 
       // =====================================================================
-      // 3. TOAST, MODAL & OPTIONAL CHIME
+      // 3. TOAST, MODALS & OPTIONAL WEB AUDIO CHIME
       // =====================================================================
       let toastTimer = null;
       function showToast(msg, isError) {
         const toast = document.getElementById('toast');
         const inner = document.getElementById('toast-inner');
-        const msgEl = document.getElementById('toast-msg');
-        msgEl.textContent = msg;
+        document.getElementById('toast-msg').textContent = msg;
         inner.className = isError
           ? 'px-4 py-2.5 rounded-xl bg-rose-500 text-white text-xs font-bold shadow-xl shadow-black/40 flex items-center gap-2 whitespace-nowrap'
           : 'px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold shadow-xl shadow-black/40 flex items-center gap-2 whitespace-nowrap';
@@ -521,7 +543,7 @@
         toastTimer = setTimeout(() => {
           toast.classList.add('opacity-0', '-translate-y-2');
           toast.classList.remove('opacity-100', 'translate-y-0');
-        }, 2400);
+        }, 2500);
       }
 
       let modalOnConfirm = null;
@@ -538,6 +560,42 @@
         m.classList.add('hidden');
         m.classList.remove('flex');
         modalOnConfirm = null;
+      }
+
+      function openSummaryModal(dayTitle, results) {
+        document.getElementById('summary-modal-title').textContent = dayTitle + ' — Next Session Plan';
+        const listEl = document.getElementById('summary-modal-list');
+        if (!results.length) {
+          listEl.innerHTML = '<div class="text-xs text-slate-400">No completed exercises logged.</div>';
+        } else {
+          listEl.innerHTML = results.map(item => {
+            const style = item.status === 'up'
+              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+              : item.status === 'down'
+                ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                : 'bg-slate-800/70 border-slate-700 text-slate-300';
+            return (
+              '<div class="rounded-xl border p-2.5 flex items-center justify-between gap-2 ' + style + '">' +
+                '<div class="min-w-0">' +
+                  '<div class="text-xs font-bold text-white truncate">' + item.name + '</div>' +
+                  '<div class="text-[11px] opacity-90 mt-0.5">' + item.badgeText + '</div>' +
+                '</div>' +
+                '<div class="text-[11px] font-mono font-bold text-white/90 shrink-0 text-right">' +
+                  (item.nextSummary || '') +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+        const m = document.getElementById('summary-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeSummaryModal() {
+        const m = document.getElementById('summary-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
       }
 
       let audioCtx = null;
@@ -560,12 +618,12 @@
           osc.start(now);
           osc.stop(now + 0.36);
         } catch (err) {
-          // Ignore audio errors if blocked
+          // Ignore audio errors
         }
       }
 
       // =====================================================================
-      // 4. REST TIMER (Always-accessible bottom bar with presets)
+      // 4. REST TIMER (Bottom Bar with Presets)
       // =====================================================================
       let timerInterval = null;
       let timerTotal = 90;
@@ -595,9 +653,7 @@
         if (label) {
           document.getElementById('timer-exercise-name').textContent = label;
         }
-        if (timerRemaining <= 0) {
-          timerRemaining = timerTotal || 90;
-        }
+        if (timerRemaining <= 0) timerRemaining = timerTotal || 90;
         timerRunning = true;
         updateTimerUI();
 
@@ -637,12 +693,78 @@
       }
 
       // =====================================================================
-      // 5. RENDERING — TABS, WORKOUT CARDS & DOUBLE PROGRESSION
+      // 5. SMART AUTO-PROGRESSION EVALUATION
       // =====================================================================
       function isReadyToLevelUp(ex, rows) {
         return rows.every(r => r.done && Number(r.reps) >= ex.maxReps);
       }
 
+      function evaluateAndApplyAutoProgression(day) {
+        const results = [];
+
+        day.exercises.forEach(ex => {
+          const rows = workoutState[day.id][ex.id];
+          const doneRows = rows.filter(r => r.done);
+          if (doneRows.length === 0) return;
+
+          const allChecked = doneRows.length === ex.sets;
+          const allHitMax = allChecked && rows.every(r => Number(r.reps) >= ex.maxReps);
+          const anyBelowMin = doneRows.some(r => Number(r.reps) < ex.minReps);
+          const hitMinCount = doneRows.filter(r => Number(r.reps) >= ex.minReps).length;
+          const lessThanHalfMin = hitMinCount < Math.ceil(doneRows.length / 2);
+
+          const baseWeight = Number(rows[0].weight) || 0;
+          let badge = null;
+          let nextSummary = '';
+
+          if (allHitMax) {
+            if (ex.type === 'db') {
+              const newW = baseWeight + 5;
+              rows.forEach(r => { r.weight = newW; r.reps = ex.minReps; });
+              badge = { status: 'up', text: '↑ Auto-progressed: +5 lbs' };
+              nextSummary = newW + ' lb × ' + ex.minReps;
+            } else if (ex.type === 'bw') {
+              const newReps = Math.min(20, (Number(rows[0].reps) || ex.maxReps) + 1);
+              rows.forEach(r => { r.reps = newReps; });
+              badge = { status: 'up', text: '↑ Add +1 rep or light belt' };
+              nextSummary = 'BW × ' + newReps;
+            } else {
+              rows.forEach(r => { r.reps = ex.minReps; });
+              badge = { status: 'up', text: '↑ Move up a band / step back for more tension' };
+              nextSummary = 'Next band × ' + ex.minReps;
+            }
+          } else if (anyBelowMin || lessThanHalfMin) {
+            if (ex.type === 'db') {
+              const newW = Math.max(5, baseWeight - 5);
+              rows.forEach(r => { r.weight = newW; r.reps = ex.minReps; });
+              badge = { status: 'down', text: '↓ Adjusted: -5 lbs (missed min reps)' };
+              nextSummary = newW + ' lb × ' + ex.minReps;
+            } else {
+              rows.forEach(r => { r.reps = ex.minReps; });
+              badge = { status: 'down', text: '↓ Hold — focus on clean form & min reps' };
+              nextSummary = (ex.type === 'bw' ? 'BW' : 'Band') + ' × ' + ex.minReps;
+            }
+          } else {
+            // In the middle of the rep range: keep weight & reps as-is
+            badge = { status: 'hold', text: '→ Hold weight — aim to add 1–2 reps' };
+            nextSummary = (ex.type === 'bw' ? 'BW' : baseWeight + ' lb') + ' × ' + (Number(rows[0].reps) || ex.minReps);
+          }
+
+          progressionBadges[ex.id] = badge;
+          results.push({
+            name: ex.name,
+            status: badge.status,
+            badgeText: badge.text,
+            nextSummary: nextSummary
+          });
+        });
+
+        return results;
+      }
+
+      // =====================================================================
+      // 6. RENDERING — TABS & WORKOUT CARDS
+      // =====================================================================
       function renderTabs() {
         const bar = document.getElementById('tab-bar');
         const tabs = PROGRAM_DAYS.map(d => ({ id: d.id, label: d.tabLabel }));
@@ -683,12 +805,33 @@
           const exDone = rows.filter(r => r.done).length;
           doneSets += exDone;
 
-          const ready = isReadyToLevelUp(ex, rows);
-          const cardBorder = ready
+          const readyNow = isReadyToLevelUp(ex, rows);
+          const storedBadge = progressionBadges[ex.id];
+
+          const cardBorder = readyNow
             ? 'border-emerald-500/70 level-up-glow'
             : exDone === rows.length
               ? 'border-teal-500/40'
               : 'border-slate-800';
+
+          let badgeHtml = '';
+          if (readyNow) {
+            badgeHtml =
+              '<div class="mb-3 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-semibold flex items-center gap-2">' +
+                '<svg class="w-4 h-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>' +
+                'Top of rep range hit! Finish Workout to auto-progress.' +
+              '</div>';
+          } else if (storedBadge && storedBadge.text) {
+            const bCls = storedBadge.status === 'up'
+              ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+              : storedBadge.status === 'down'
+                ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+                : 'bg-sky-500/10 border-sky-500/25 text-sky-300';
+            badgeHtml =
+              '<div class="mb-3 px-3 py-1.5 rounded-xl border text-[11px] font-semibold flex items-center justify-between gap-2 ' + bCls + '">' +
+                '<span>' + storedBadge.text + '</span>' +
+              '</div>';
+          }
 
           const setsHtml = rows.map((r, sIdx) => {
             const rowCls = r.done
@@ -720,13 +863,6 @@
               '</div>'
             );
           }).join('');
-
-          const badgeHtml = ready
-            ? '<div class="mb-3 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-semibold flex items-center gap-2">' +
-                '<svg class="w-4 h-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>' +
-                'Ready to increase weight!' +
-              '</div>'
-            : '';
 
           return (
             '<article class="rounded-2xl bg-slate-900 border ' + cardBorder + ' p-4 transition-all">' +
@@ -761,7 +897,6 @@
         const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
         document.getElementById('day-progress-bar').style.width = pct + '%';
 
-        // Wire input edits
         listEl.querySelectorAll('input').forEach(inp => {
           inp.addEventListener('input', (e) => {
             const exId = e.target.dataset.ex;
@@ -773,7 +908,6 @@
           });
         });
 
-        // Wire checkmark toggles
         listEl.querySelectorAll('button[data-toggle-ex]').forEach(btn => {
           btn.addEventListener('click', () => {
             const exId = btn.dataset.toggleEx;
@@ -786,7 +920,7 @@
               const ex = day.exercises.find(e => e.id === exId);
               startTimer(ex.restSec, ex.name);
               if (isReadyToLevelUp(ex, workoutState[day.id][exId])) {
-                showToast('Ready to increase weight on ' + ex.name + '!');
+                showToast(ex.name + ' ready to level up!');
               }
             }
             renderWorkoutView();
@@ -795,7 +929,7 @@
       }
 
       // =====================================================================
-      // 6. HISTORY, PROGRESS BARS & INLINE SVG CHARTS
+      // 7. HISTORY, PROGRESS BARS & INLINE SVG CHARTS
       // =====================================================================
       function renderSvgChart(containerId, points, colorHex) {
         const container = document.getElementById(containerId);
@@ -804,11 +938,7 @@
           return;
         }
 
-        const w = 320;
-        const h = 140;
-        const px = 28;
-        const py = 22;
-
+        const w = 320, h = 140, px = 28, py = 22;
         const vals = points.map(p => p.value);
         const minV = Math.max(0, Math.floor(Math.min.apply(null, vals) * 0.85));
         const maxV = Math.ceil(Math.max.apply(null, vals) * 1.15) || 10;
@@ -845,10 +975,7 @@
         const totalSessions = sessionHistory.length;
         const totalVolume = sessionHistory.reduce((sum, s) => sum + (Number(s.volume) || 0), 0);
 
-        let bestBenchW = 30;
-        let bestBenchR = 8;
-        let bestPull = 10;
-
+        let bestBenchW = 30, bestBenchR = 8, bestPull = 10;
         sessionHistory.forEach(s => {
           const bw = Number(s.bestBenchWeight) || 0;
           const br = Number(s.bestBenchReps) || 0;
@@ -930,7 +1057,7 @@
       }
 
       // =====================================================================
-      // 7. WIRE ALL GLOBAL CONTROLS
+      // 8. WIRE GLOBAL CONTROLS
       // =====================================================================
       document.getElementById('sound-toggle-btn').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
@@ -1008,6 +1135,7 @@
           return;
         }
 
+        // Log session to history
         const todayStr = new Date().toISOString().slice(0, 10);
         sessionHistory.push({
           id: 'sess-' + Date.now(),
@@ -1021,14 +1149,19 @@
           bestPullUpReps: bestPullUpReps
         });
 
+        // Apply Smart Auto-Progression to each completed exercise
+        const progressionResults = evaluateAndApplyAutoProgression(day);
+
+        // Uncheck all checkboxes so next week is cleanly queued up
         day.exercises.forEach(ex => {
           workoutState[day.id][ex.id].forEach(r => { r.done = false; });
         });
+
         safeSave();
         skipTimer();
-        activeTab = 'history';
-        renderApp();
-        showToast(day.title + ' saved to History!');
+        renderWorkoutView();
+        showToast(day.title + ' saved! Auto-progression updated.');
+        openSummaryModal(day.title, progressionResults);
       });
 
       document.getElementById('clear-history-btn').addEventListener('click', () => {
@@ -1044,15 +1177,16 @@
         );
       });
 
-      // Export JSON Backup
+      // Export JSON Backup (includes progression badges)
       document.getElementById('export-backup-btn').addEventListener('click', () => {
         const todayStr = new Date().toISOString().slice(0, 10);
         const payload = {
           app: 'Basement Strength',
-          version: 2,
+          version: 3,
           exportedAt: new Date().toISOString(),
           workoutState: workoutState,
-          sessionHistory: sessionHistory
+          sessionHistory: sessionHistory,
+          progressionBadges: progressionBadges
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -1089,6 +1223,9 @@
               throw new Error('Invalid format');
             }
             sessionHistory = data.sessionHistory;
+            if (data.progressionBadges && typeof data.progressionBadges === 'object') {
+              progressionBadges = data.progressionBadges;
+            }
             if (data.workoutState && typeof data.workoutState === 'object') {
               const merged = createDefaultWorkoutState();
               PROGRAM_DAYS.forEach(day => {
@@ -1127,6 +1264,13 @@
       document.getElementById('modal-confirm-btn').addEventListener('click', () => {
         if (typeof modalOnConfirm === 'function') modalOnConfirm();
         closeModal();
+      });
+
+      document.getElementById('summary-close-x').addEventListener('click', closeSummaryModal);
+      document.getElementById('summary-done-btn').addEventListener('click', () => {
+        closeSummaryModal();
+        activeTab = 'history';
+        renderApp();
       });
 
       // Initial render
